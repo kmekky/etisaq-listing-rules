@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اتساق قواعد وإجراءات القيد — أشكال خريطة العلاقات</title>
+<title>Etisaq</title>
 <style>
 :root{--ink:#1f2937;--ink2:#6b7280;--line:#e5e7eb;--card:#fff;--accent:#3b6ea5}
 *{box-sizing:border-box}
@@ -22,24 +22,28 @@ header p{margin:4px 0 0;color:var(--ink2);font-size:.85em}
 .chip small{opacity:.7;margin-inline-start:5px}
 .back{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-size:.9em}
 .back:hover{text-decoration:underline}
+.lg{float:inline-end;display:flex;gap:6px}
+.lg button{border:1px solid var(--line);background:#f8f9fb;border-radius:8px;padding:3px 12px;cursor:pointer;font-family:inherit;color:var(--ink2)}
+.lg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #stage{min-height:300px}
 footer{text-align:center;color:var(--ink2);font-size:.8em;padding:24px}
 </style>
 </head>
 <body>
 <header>
-<h1>اتساق قواعد وإجراءات القيد — أشكال خريطة العلاقات</h1>
-<p>خمسة أشكال لخريطة العلاقات بين القواعد والإجراءات — مبنية على ٢٩ ملاحظة مراجعة موثقة.</p>
-<a class="back" href="index.html">→ العودة إلى أداة المراجعة والخريطة التفاعلية</a>
+<div class="lg" id="lg" role="group" aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button><button type="button" data-l="fr">Français</button></div>
+<h1 id="h1"></h1>
+<p id="sub"></p>
+<a class="back" id="back" href="index.html"></a>
 </header>
 <div class="wrap">
 <div class="card">
 <div class="stats" id="stats"></div>
-<div class="flt" id="views" role="group" aria-label="شكل الخريطة"></div>
+<div class="flt" id="views" role="group"></div>
 <div id="stage"></div>
 </div>
 </div>
-<footer>إعداد كريم مكي — أداة اتساق · صفحة أشكال الخريطة</footer>
+<footer id="foot"></footer>
 <script>
 window.SDATA={"groups": [{"key": "rules", "name": "قواعد القيد", "color": "#3b6ea5"}, {"key": "procedures", "name": "إجراءات القيد", "color": "#2a7f62"}], "nodes": [{"id": "rules-337", "label": "قواعد 9", "g": 0}, {"id": "rules-170", "label": "قواعد 1 مكرراً", "g": 0}, {"id": "rules-256", "label": "قواعد 7", "g": 0}, {"id": "rules-238", "label": "قواعد 6", "g": 0}, {"id": "rules-356", "label": "قواعد 10", "g": 0}, {"id": "rules-574", "label": "قواعد 37 مكرراً", "g": 0}, {"id": "rules-499", "label": "قواعد 30", "g": 0}, {"id": "rules-729", "label": "قواعد 52 مكرراً", "g": 0}, {"id": "rules-654", "label": "قواعد 48", "g": 0}, {"id": "rules-588", "label": "قواعد 39", "g": 0}, {"id": "rules-593", "label": "قواعد 39 مكرراً 1", "g": 0}, {"id": "rules-591", "label": "قواعد 39 مكرراً", "g": 0}, {"id": "procedures-152", "label": "إجراءات 1", "g": 1}, {"id": "procedures-211", "label": "إجراءات 14", "g": 1}, {"id": "procedures-201", "label": "إجراءات 9", "g": 1}, {"id": "procedures-338", "label": "إجراءات 34", "g": 1}, {"id": "procedures-282", "label": "إجراءات 28", "g": 1}, {"id": "procedures-328", "label": "إجراءات 33", "g": 1}, {"id": "procedures-397", "label": "إجراءات 40", "g": 1}, {"id": "procedures-412", "label": "إجراءات 41 مكرراً", "g": 1}, {"id": "procedures-166", "label": "إجراءات 3", "g": 1}, {"id": "procedures-346", "label": "إجراءات 35", "g": 1}, {"id": "procedures-357", "label": "إجراءات 36", "g": 1}, {"id": "procedures-431", "label": "إجراءات 43", "g": 1}, {"id": "rules-546", "label": "قواعد 35", "g": 0}, {"id": "procedures-553", "label": "إجراءات 65", "g": 1}, {"id": "rules-478", "label": "قواعد 27", "g": 0}, {"id": "procedures-388", "label": "إجراءات 39", "g": 1}, {"id": "rules-454", "label": "قواعد 21", "g": 0}, {"id": "procedures-177", "label": "إجراءات 6", "g": 1}, {"id": "rules-512", "label": "قواعد 31", "g": 0}, {"id": "procedures-454", "label": "إجراءات 45", "g": 1}, {"id": "rules-761", "label": "قواعد 54", "g": 0}, {"id": "procedures-570", "label": "إجراءات 71", "g": 1}, {"id": "rules-722", "label": "قواعد 52", "g": 0}, {"id": "procedures-255", "label": "إجراءات 26", "g": 1}, {"id": "rules-510", "label": "قواعد 30 مكرراً", "g": 0}, {"id": "procedures-440", "label": "إجراءات 43 مكرراً", "g": 1}, {"id": "rules-467", "label": "قواعد 24", "g": 0}, {"id": "rules-552", "label": "قواعد 36", "g": 0}, {"id": "rules-423", "label": "قواعد 18", "g": 0}, {"id": "procedures-248", "label": "إجراءات 24", "g": 1}], "edges": [{"a": 0, "b": 1, "k": "ambiguity", "issue": "ق٢", "title": "شهر من التسجيل وستة أشهر من القيد في مسار الشركات الصغيرة"}, {"a": 1, "b": 2, "k": "redundancy", "issue": "ق٣", "title": "تكرار مهلة القيد المؤقت في أكثر من موضع"}, {"a": 1, "b": 0, "k": "redundancy", "issue": "ق٣", "title": "تكرار مهلة القيد المؤقت في أكثر من موضع"}, {"a": 2, "b": 0, "k": "redundancy", "issue": "ق٣", "title": "تكرار مهلة القيد المؤقت في أكثر من موضع"}, {"a": 3, "b": 4, "k": "complement", "issue": "ق٤", "title": "حد رأس المال المرخص به عند القيد واستمراره"}, {"a": 3, "b": 5, "k": "redundancy", "issue": "ق٥", "title": "توزع فحص مرشحي مجلس الإدارة بين شرط القيد واختصاص اللجنة"}, {"a": 6, "b": 7, "k": "ambiguity", "issue": "ق٦", "title": "ثلاث دوريات للإفصاح عن حصيلة زيادة رأس المال"}, {"a": 6, "b": 8, "k": "ambiguity", "issue": "ق٦", "title": "ثلاث دوريات للإفصاح عن حصيلة زيادة رأس المال"}, {"a": 7, "b": 8, "k": "ambiguity", "issue": "ق٦", "title": "ثلاث دوريات للإفصاح عن حصيلة زيادة رأس المال"}, {"a": 9, "b": 10, "k": "complement", "issue": "ق٧", "title": "تعارض المصالح بين الموافقة والمنع من التصويت والإفصاح"}, {"a": 9, "b": 11, "k": "complement", "issue": "ق٧", "title": "تعارض المصالح بين الموافقة والمنع من التصويت والإفصاح"}, {"a": 10, "b": 11, "k": "complement", "issue": "ق٧", "title": "تعارض المصالح بين الموافقة والمنع من التصويت والإفصاح"}, {"a": 12, "b": 13, "k": "redundancy", "issue": "إ٢", "title": "تكرار اشتراط موافقة الهيئة على الإفصاحات الإضافية"}, {"a": 12, "b": 14, "k": "redundancy", "issue": "إ٢", "title": "تكرار اشتراط موافقة الهيئة على الإفصاحات الإضافية"}, {"a": 13, "b": 14, "k": "redundancy", "issue": "إ٢", "title": "تكرار اشتراط موافقة الهيئة على الإفصاحات الإضافية"}, {"a": 15, "b": 16, "k": "reference", "issue": "إ٥", "title": "إحالة إعدام أسهم الخزينة إلى إجراء التعامل في الأصول"}, {"a": 15, "b": 17, "k": "reference", "issue": "إ٥", "title": "إحالة إعدام أسهم الخزينة إلى إجراء التعامل في الأصول"}, {"a": 16, "b": 17, "k": "reference", "issue": "إ٥", "title": "إحالة إعدام أسهم الخزينة إلى إجراء التعامل في الأصول"}, {"a": 18, "b": 19, "k": "ambiguity", "issue": "إ٧", "title": "الخبرة البديلة عن التدريب وشروط القيد في سجل علاقات المستثمرين"}, {"a": 20, "b": 21, "k": "redundancy", "issue": "إ٨", "title": "قوائم المستندات بين الإتاحة الإلكترونية والحصول بمقابل"}, {"a": 20, "b": 22, "k": "redundancy", "issue": "إ٨", "title": "قوائم المستندات بين الإتاحة الإلكترونية والحصول بمقابل"}, {"a": 21, "b": 22, "k": "redundancy", "issue": "إ٨", "title": "قوائم المستندات بين الإتاحة الإلكترونية والحصول بمقابل"}, {"a": 6, "b": 23, "k": "contradiction", "issue": "ب١", "title": "عشرة أيام مقابل عشرة أيام عمل لإفصاح هيكل المساهمين"}, {"a": 24, "b": 25, "k": "ambiguity", "issue": "ب٢", "title": "واحد وعشرون يوماً إلكترونياً وخمسة عشر يوماً للنشر الصحفي"}, {"a": 24, "b": 25, "k": "ambiguity", "issue": "ب٣", "title": "صحيفة واحدة في القواعد وصحيفتان في الإجراءات للقوائم السنوية"}, {"a": 24, "b": 25, "k": "ambiguity", "issue": "ب٤", "title": "الإتاحة حتى القوائم التالية لا تظهر في الإجراء الدوري"}, {"a": 26, "b": 27, "k": "ambiguity", "issue": "ب٥", "title": "الإفصاح بالعربية مع التزام ثنائي اللغة لفئة من الشركات"}, {"a": 28, "b": 29, "k": "ambiguity", "issue": "ب٦", "title": "خمسة أيام للبت مقابل العرض على أول اجتماع للجنة"}, {"a": 30, "b": 31, "k": "ambiguity", "issue": "ب٧", "title": "نشر محاضر الجمعية فوراً وسلطة الاكتفاء بملخص القرارات"}, {"a": 32, "b": 33, "k": "contradiction", "issue": "ب٨", "title": "بداية ميعاد تظلم الشطب من الإعلان أو من الإخطار"}, {"a": 34, "b": 35, "k": "ambiguity", "issue": "ب٩", "title": "أسبوع مقابل خمسة أيام عمل لتقديم طلب قيد حق الاكتتاب"}, {"a": 36, "b": 37, "k": "ambiguity", "issue": "ب١٠", "title": "تقرير النتائج السنوي لجميع الشركات أم لأصحاب الانحرافات فقط"}, {"a": 38, "b": 21, "k": "ambiguity", "issue": "ب١١", "title": "ملخص إفصاح التقسيم في صحيفة أم التقرير في صحيفتين"}, {"a": 39, "b": 25, "k": "complement", "issue": "ب١٢", "title": "تكرار نشر قوائم الشركات الصغيرة في القواعد والإجراءات"}, {"a": 1, "b": 27, "k": "complement", "issue": "ب١٣", "title": "الإفصاح العام لا يلغي إعفاء الشركات المقيدة مؤقتاً"}, {"a": 40, "b": 41, "k": "complement", "issue": "ب١٤", "title": "مستندات القيد العامة وتفاصيل توقيعها واعتمادها"}], "kinds": {"contradiction": {"n": "عدم اتساق صريح", "c": "#a43b35"}, "redundancy": {"n": "تكرار وتداخل", "c": "#3d668d"}, "reference": {"n": "إحالة تحتاج ضبط", "c": "#9d571d"}, "ambiguity": {"n": "غموض أو مواءمة", "c": "#8c7026"}, "complement": {"n": "تكامل مشروع", "c": "#426e57"}, "gap": {"n": "فجوة", "c": "#85590e"}, "dead": {"n": "نص ساقط أو مبتور", "c": "#555555"}}, "lens": 1, "totals": {"articles": 138, "nodes": 42, "edges": 36, "issues": 29}};
 </script>
@@ -51,7 +55,10 @@ window.SDATA={"groups": [{"key": "rules", "name": "قواعد القيد", "colo
 (function(){
 'use strict';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const T=(s,x,y,anchor,size,fill,weight,halo)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||'middle'}" font-size="${size||12}"${weight?' font-weight="700"':''} fill="${fill}"${halo?` stroke="${halo}" stroke-width="3.5" paint-order="stroke"`:''}>${esc(s)}</text>`;
+let LRM='';
+const NA=S=>!!(S&&S.lang&&S.lang!=='ar');
+const sm=(S,t)=>NA(S)&&t.length>24?t.slice(0,23)+'…':t;
+const T=(s,x,y,anchor,size,fill,weight,halo)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor||'middle'}" font-size="${size||12}"${weight?' font-weight="700"':''} fill="${fill}"${halo?` stroke="${halo}" stroke-width="3.5" paint-order="stroke"`:''}>${LRM}${esc(s)}${LRM}</text>`;
 const order=S=>{const o=S.nodes.map((n,i)=>i);o.sort((a,b)=>S.nodes[a].g-S.nodes[b].g||S.nodes[a].label.localeCompare(S.nodes[b].label,'ar'));return o};
 const degrees=S=>{const d=new Array(S.nodes.length).fill(0);S.edges.forEach(e=>{d[e.a]++;d[e.b]++});return d};
 const open=(w,h)=>`<svg viewBox="0 0 ${w} ${h}" direction="rtl" style="width:100%;height:auto;display:block" role="img">`;
@@ -93,16 +100,16 @@ function radial(S,C){
  arcInfo.forEach(([st,sp],g)=>{
    const mid=(st+sp/2)*Math.PI/180;
    const lx=cx+(R+62)*Math.cos(mid),ly=cy+(R+62)*Math.sin(mid);
-   s+=T(S.groups[g].name+' · '+cnt[g]+' مادة',lx,ly,'middle',13,S.groups[g].color,true,C.halo);
+   s+=T(S.groups[g].name+' · '+L(S).art(cnt[g]),lx,ly,'middle',13,S.groups[g].color,true,C.halo);
  });
  // side panel
  const px=980;let py=120;
  s+=`<rect x="${px-16}" y="${py-30}" width="236" height="${120+S.groups.length*0+Object.keys(S.kinds).length*26}" rx="12" fill="none" stroke="${C.line}"/>`;
- s+=T('الدليل',px+204,py,'end',14,C.ink,true,null);py+=30;
+ s+=T(L(S).legend,px+204,py,'end',14,C.ink,true,null);py+=30;
  Object.keys(S.kinds).forEach(k=>{
    const n=S.edges.filter(e=>e.k===k).length;if(!n)return;
    s+=`<line x1="${px+204}" y1="${py-4}" x2="${px+168}" y2="${py-4}" stroke="${S.kinds[k].c}" stroke-width="4"/>`;
-   s+=T(S.kinds[k].n,px+158,py,'start',12,C.ink,false,null);
+   s+=T(sm(S,S.kinds[k].n),px+158,py,'start',NA(S)?10.5:12,C.ink,false,null);
    s+=T(String(n),px+4,py,'end',12,C.ink2,false,null);py+=26;
  });
  return s+'</svg>';
@@ -145,16 +152,16 @@ function matrix(S,C){
  });
  // side panel
  const px=x0+msize+150;let py=y0+10;
- s+=T('أنواع العلاقات',px,py,'start',14,C.ink,true,null);py+=30;
+ s+=T(L(S).types,px,py,'start',14,C.ink,true,null);py+=30;
  Object.keys(S.kinds).forEach(k=>{
    const nn=S.edges.filter(e=>e.k===k).length;if(!nn)return;
    s+=`<rect x="${px+156}" y="${py-10}" width="14" height="14" rx="3" fill="${S.kinds[k].c}"/>`;
-   s+=T(S.kinds[k].n,px+148,py+2,'start',12,C.ink,false,null);
+   s+=T(sm(S,S.kinds[k].n),px+148,py+2,'start',NA(S)?10.5:12,C.ink,false,null);
    s+=T(String(nn),px,py+2,'end',12,C.ink2,false,null);py+=24;
  });
- py+=16;s+=T('أكثر المواد تشابكًا',px,py,'start',14,C.ink,true,null);py+=26;
+ py+=16;s+=T(L(S).most,px,py,'start',14,C.ink,true,null);py+=26;
  o.slice().sort((a,b)=>deg[b]-deg[a]).slice(0,6).forEach(ix=>{
-   s+=T(S.nodes[ix].label,px+148,py,'start',12,C.ink,false,null);
+   s+=T(sm(S,S.nodes[ix].label),px+148,py,'start',NA(S)?10.5:12,C.ink,false,null);
    s+=T(String(deg[ix]),px,py,'end',12,S.groups[S.nodes[ix].g].color,true,null);py+=22;
  });
  return s+'</svg>';
@@ -250,11 +257,11 @@ function lens(S,C){
  // ego
  s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="${S.groups[S.nodes[ego].g].color}"/>`;
  s+=T(S.nodes[ego].label,cx,cy+4,'middle',11.5,'#fff',true,null);
- s+=T(n1.length+' علاقة مباشرة',cx,cy+52,'middle',12,C.ink2,false,null);
+ s+=T(L(S).direct(n1.length),cx,cy+52,'middle',12,C.ink2,false,null);
  // side panel: relation cards
  const px=952,pw=232;
  let py=64;
- s+=T('علاقات '+S.nodes[ego].label,px+pw,py,'start',14,C.ink,true,null);py+=16;
+ s+=T(L(S).relsOf(S.nodes[ego].label),px+pw,py,'start',14,C.ink,true,null);py+=16;
  rels.slice(0,9).forEach(r=>{
    const k=S.kinds[r.e.k]||{n:r.e.k,c:'#94a3b8'};
    const hh=58;
@@ -264,7 +271,7 @@ function lens(S,C){
    s+=T(k.n+' · '+r.e.issue,px+pw-16,py+38,'start',10.5,k.c,true,null);
    py+=hh+8;
  });
- if(rels.length>9){s+=T('+'+(rels.length-9)+' علاقات أخرى',px+pw,py+12,'start',11.5,C.ink2,false,null)}
+ if(rels.length>9){s+=T(L(S).more(rels.length-9),px+pw,py+12,'start',11.5,C.ink2,false,null)}
  return s+'</svg>';
 }
 
@@ -324,21 +331,46 @@ function chords(S,C){
    const laf=sp>180?1:0;
    s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 ${laf} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${S.groups[gi].color}" stroke-width="16"/>`;
    const am=st+sp/2;const[lx,ly]=P(am,R+34);
-   s+=T(S.groups[gi].name+' · '+TOT[gi]+' طرف',lx,ly,'middle',13,S.groups[gi].color,true,C.halo);
+   s+=T(S.groups[gi].name+' · '+L(S).ends(TOT[gi]),lx,ly,'middle',13,S.groups[gi].color,true,C.halo);
  });
- s+=T('حركة العلاقات',cx,cy+30,'middle',13,C.ink2,false,null);
+ s+=T(L(S).flow,cx,cy+30,'middle',13,C.ink2,false,null);
  s+=T(String(S.edges.length),cx,cy+56,'middle',23,C.ink,true,null);
- s+=T('بين '+S.groups.map(g=>g.name).join(' و'),cx,cy+78,'middle',11.5,C.ink2,false,null);
+ s+=T(L(S).between(S.groups.map(g=>g.name)),cx,cy+78,'middle',11.5,C.ink2,false,null);
  // side panel
  const px=986,pw=214;let py=150;
  s+=`<rect x="${px-14}" y="${py-34}" width="${pw+14}" height="230" rx="12" fill="none" stroke="${C.line}"/>`;
- s+=T('كيف تقرأ الحبال',px+pw-10,py,'start',13.5,C.ink,true,null);py+=28;
- ['كل قوس: مجموعة مواد، وسماكته','بعدد العلاقات التي تطرف فيها.','كل حبل بين قوسين: عدد العلاقات','بينهما، والرقم عليه هو العدد.','الحلقة الداخلية من نفس اللون:','علاقات داخل المجموعة الواحدة.'].forEach(t=>{s+=T(t,px+pw-10,py,'start',11.5,C.ink2,false,null);py+=22});
+ s+=T(L(S).howto,px+pw-10,py,'start',13.5,C.ink,true,null);py+=28; L(S).how.forEach(t=>{s+=T(t,px+pw-10,py,'start',L(S).hs,C.ink2,false,null);py+=22});
  return s+'</svg>';
 }
 
-const NAMES={radial:'دائرية',matrix:'مصفوفة',columns:'أعمدة',lens:'عدسة',chords:'حبال'};
+
+const I18={
+ar:{art:n=>n+' مادة',legend:'الدليل',types:'أنواع العلاقات',most:'أكثر المواد تشابكًا',direct:n=>n+' علاقة مباشرة',relsOf:l=>'علاقات '+l,more:n=>'+'+n+' علاقات أخرى',ends:n=>n+' طرف',flow:'حركة العلاقات',between:a=>'بين '+a.join(' و'),howto:'كيف تقرأ الحبال',
+ how:['كل قوس: مجموعة مواد، وسماكته','بعدد العلاقات التي تطرف فيها.','كل حبل بين قوسين: عدد العلاقات','بينهما، والرقم عليه هو العدد.','الحلقة الداخلية من نفس اللون:','علاقات داخل المجموعة الواحدة.'],hs:11.5},
+en:{art:n=>n+' articles',legend:'Legend',types:'Relationship types',most:'Most connected articles',direct:n=>n+' direct relationships',relsOf:l=>'Relationships of '+l,more:n=>'+'+n+' more relationships',ends:n=>n+' ends',flow:'Relationship flow',between:a=>'Between '+a.join(' and '),howto:'How to read the chords',
+ how:['Each arc: a group of articles,','its thickness = number of links.','Each chord between two arcs:','link count, shown on it.','Inner ring, same colour:','links within the same group.'],hs:10.5},
+fr:{art:n=>n+' articles',legend:'Légende',types:'Types de relations',most:'Articles les plus liés',direct:n=>n+' relations directes',relsOf:l=>'Relations de '+l,more:n=>'+'+n+' autres relations',ends:n=>n+' extrémités',flow:'Flux des relations',between:a=>'Entre '+a.join(' et '),howto:'Lire les cordes',
+ how:["Chaque arc : un groupe d'articles,",'épaisseur = nombre de liens.','Chaque corde entre deux arcs :','nombre de liens, indiqué dessus.','Anneau intérieur, même couleur :','liens au sein du même groupe.'],hs:10.5}
+};
+const L=S=>I18[S&&S.lang]||I18.ar;
+const NAMES={ar:{radial:'دائرية',matrix:'مصفوفة',columns:'أعمدة',lens:'عدسة',chords:'حبال',shape:'شكل الخريطة'},
+en:{radial:'Radial',matrix:'Matrix',columns:'Columns',lens:'Lens',chords:'Chords',shape:'Map shape'},
+fr:{radial:'Radiale',matrix:'Matrice',columns:'Colonnes',lens:'Loupe',chords:'Cordes',shape:'Forme de la carte'}};
+const LBL={en:[[/قواعد القيد — /g,'Listing Rules — '],[/^القانون م /,'Law art. '],[/^اللائحة م /,'Reg. art. '],[/^قواعد /,'Rules '],[/^إجراءات /,'Proc. '],[/مادة/g,'Art.'],[/مكرراً|مكرر/g,'bis'],[/إصدار-/,'issue-']],
+fr:[[/قواعد القيد — /g,'Règles de cotation — '],[/^القانون م /,'Loi art. '],[/^اللائحة م /,'Règl. art. '],[/^قواعد /,'Règles '],[/^إجراءات /,'Proc. '],[/مادة/g,'Art.'],[/مكرراً|مكرر/g,'bis'],[/إصدار-/,'émission-']]};
+const GN={'القانون':['Law','Loi'],'الباب الأول':['Chapter 1','Chapitre 1'],'الباب الثانى':['Chapter 2','Chapitre 2'],'الباب الثاني':['Chapter 2','Chapitre 2'],'الباب الثالث':['Chapter 3','Chapitre 3'],'اللائحة التنفيذية':['Executive Regulation',"Règlement d'exécution"],'قواعد القيد':['Listing Rules','Règles de cotation'],'إجراءات القيد':['Listing Procedures','Procédures de cotation'],'مراجع خارجية':['External references','Références externes']};
+const KN={'عدم اتساق صريح':['Explicit inconsistency','Incohérence explicite'],'تكرار وتداخل':['Duplication and overlap','Doublon et chevauchement'],'إحالة تحتاج ضبط':['Reference needs fixing','Renvoi à corriger'],'غموض أو مواءمة':['Ambiguity or alignment','Ambiguïté ou alignement'],'تكامل مشروع':['Legitimate complement','Complément légitime'],'فجوة':['Gap','Lacune'],'نص ساقط أو مبتور':['Missing or truncated text','Texte manquant ou tronqué']};
+const localize=(S,lang)=>{
+ if(lang!=='en'&&lang!=='fr')return Object.assign({},S,{lang:'ar'});
+ const k=lang==='en'?0:1,rules=LBL[lang];
+ const tl=x=>rules.reduce((a,[re,to])=>a.replace(re,to),x);
+ const kinds={};Object.keys(S.kinds).forEach(id=>{const o=S.kinds[id];kinds[id]={n:(KN[o.n]||[])[k]||o.n,c:o.c}});
+ return Object.assign({},S,{lang,
+  groups:S.groups.map(g=>Object.assign({},g,{name:(GN[g.name]||[])[k]||g.name})),
+  nodes:S.nodes.map(n=>Object.assign({},n,{label:tl(n.label)})),kinds});
+};
 const render=(view,S,C)=>{
+ LRM=(S&&S.lang&&S.lang!=='ar')?'\u200E':'';
  if(view==='radial')return radial(S,C);
  if(view==='matrix')return matrix(S,C);
  if(view==='columns')return columns(S,C);
@@ -346,27 +378,33 @@ const render=(view,S,C)=>{
  if(view==='chords')return chords(S,C);
  return '';
 };
-window.SHAPES={render,NAMES};
+window.SHAPES={render,NAMES,localize};
 })();
 
 </script>
 <script>
 (function(){
+const TX={"ar": {"title": "اتساق قواعد وإجراءات القيد — أشكال خريطة العلاقات", "sub": "خمسة أشكال لخريطة العلاقات بين القواعد والإجراءات — مبنية على ٢٩ ملاحظة مراجعة موثقة.", "back": "→ العودة إلى أداة المراجعة والخريطة التفاعلية", "foot": "إعداد كريم مكي — أداة اتساق · صفحة أشكال الخريطة", "s1": "مادة في المراجعة", "s2": "مادة مرتبطة", "s3": "علاقة", "s4": "ملاحظة"}, "en": {"title": "Etisaq: Listing Rules and Procedures — map shapes", "sub": "Five views of the relationship map between the Rules and the Procedures, built on 29 documented review findings.", "back": "← Back to the review tool and interactive map", "foot": "By Karim Mekky — Etisaq tool · map shapes page", "s1": "articles reviewed", "s2": "linked articles", "s3": "relationships", "s4": "findings"}, "fr": {"title": "Etisaq : règles et procédures de cotation — formes de la carte", "sub": "Cinq vues de la carte des relations entre les règles et les procédures, fondées sur 29 constats de revue documentés.", "back": "← Retour à l'outil de revue et à la carte interactive", "foot": "Par Karim Mekky — outil Etisaq · page des formes de la carte", "s1": "articles examinés", "s2": "articles liés", "s3": "relations", "s4": "constats"}};
 const C={halo:'#ffffff',ink:'#1f2937',ink2:'#6b7280',line:'#e5e7eb'};
 const VIEWS=['radial','matrix','columns','lens','chords'];
 let cur=location.hash?location.hash.slice(1):'radial';
 if(VIEWS.indexOf(cur)<0)cur='radial';
-const stage=document.getElementById('stage'),vw=document.getElementById('views'),st=document.getElementById('stats');
-const S=window.SDATA;
-st.innerHTML='<span class="ms"><b>'+S.totals.articles+'</b> مادة في المراجعة</span>'+
- '<span class="ms"><b>'+S.totals.nodes+'</b> مادة مرتبطة</span>'+
- '<span class="ms"><b>'+S.totals.edges+'</b> علاقة</span>'+
- '<span class="ms"><b>'+S.totals.issues+'</b> ملاحظة</span>';
+let lg='ar';try{const q=localStorage.getItem('etq-shapes-l');if(TX[q])lg=q}catch(e){}
+const $=id=>document.getElementById(id);
+const S0=window.SDATA;
 function draw(){
- vw.innerHTML=VIEWS.map(v=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+SHAPES.NAMES[v]+'</button>').join('');
- stage.innerHTML=SHAPES.render(cur,S,C);
- vw.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.v;history.replaceState(null,'','#'+cur);draw()}));
+ const t=TX[lg];
+ document.documentElement.lang=lg;document.documentElement.dir=lg==='ar'?'rtl':'ltr';
+ document.title=t.title;$('h1').textContent=t.title;$('sub').textContent=t.sub;$('back').textContent=t.back;$('foot').textContent=t.foot;
+ $('views').setAttribute('aria-label',SHAPES.NAMES[lg].shape);
+ $('lg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lg));
+ const T=S0.totals;
+ $('stats').innerHTML=[[T.articles,t.s1],[T.nodes,t.s2],[T.edges,t.s3],[T.issues,t.s4]].map(x=>'<span class="ms"><b>'+x[0]+'</b> '+x[1]+'</span>').join('');
+ $('views').innerHTML=VIEWS.map(v=>'<button type="button" class="chip" data-v="'+v+'" aria-pressed="'+(v===cur)+'">'+SHAPES.NAMES[lg][v]+'</button>').join('');
+ $('stage').innerHTML=SHAPES.render(cur,SHAPES.localize(S0,lg),C);
+ $('views').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.v;history.replaceState(null,'','#'+cur);draw()}));
 }
+$('lg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{lg=b.dataset.l;try{localStorage.setItem('etq-shapes-l',lg)}catch(e){}draw()}));
 draw();
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.indexOf(v)>=0&&v!==cur){cur=v;draw()}});
 })();
