@@ -1,4 +1,18 @@
-const C='etisaq-rules-v4';const A=['./','index.html','manifest.webmanifest','shapes.html'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+// Etisaq service worker: network-first for everything, deletes every old cache on activate.
+const C='etq-20261202f';
+self.addEventListener('install',e=>{self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+ const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));
+ await self.clients.claim();
+ const cs=await self.clients.matchAll({type:'window'});
+ cs.forEach(c=>{try{c.navigate(c.url)}catch(err){}});
+})())});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+ e.respondWith((async()=>{
+  try{const r=await fetch(e.request,{cache:'no-store'});
+   if(r&&r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k)).catch(()=>{})}
+   return r}
+  catch(err){const m=await caches.match(e.request,{ignoreSearch:true});if(m)return m;throw err}
+ })())});
