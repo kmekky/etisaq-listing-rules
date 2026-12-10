@@ -26,7 +26,7 @@ function mount(){
   if(nav&&nav.parentNode)nav.parentNode.insertBefore(el,nav);else{var sb=document.querySelector('.shell-bar');if(sb&&sb.parentNode)sb.parentNode.insertBefore(el,sb.nextSibling);else document.body.insertBefore(el,document.body.firstChild)}
  }
  render();
- document.addEventListener('click',function(e){var lb=e.target.closest?e.target.closest('[data-l]'):null;if(lb)setTimeout(render,30)},true);
+ document.addEventListener('click',function(e){var lb=e.target.closest?e.target.closest('[data-l],[data-lang],.lang-seg button'):null;if(lb)setTimeout(render,150)},true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
